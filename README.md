@@ -1,4 +1,4 @@
-# Traditional Preservation (Salt) — Build 42 prototype (v0.1.42)
+# Traditional Preservation (Salt) — Build 42 prototype (v0.1.43)
 
 **Status: experimental.** Back up your save before enabling.
 
