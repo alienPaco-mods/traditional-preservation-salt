@@ -1,5 +1,10 @@
 # Changelog: Traditional Preservation (Salt)
 
+## 0.1.43
+- the Stone Hearth (Salt Pan)'s slab is a crafting surface again, as the bare Stone Hearth's and the Stone Hearth (Cauldron)'s are
+  (`GenericCraftingSurface` on its tiles; user, 2026-12-25: the cauldron's hearth counted as a surface, the salt pan's
+  didn't).
+
 ## 0.1.42
 - **The Brine fluid is TP Core's now** (Core 0.1.81, user, 2026-11-28): its script and name moved to Core unchanged,
   so other mods can use it without Salt. Nothing changes in play: same name, colour and effects, and Salt's springs,

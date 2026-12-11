@@ -172,11 +172,12 @@ TILE_PROPS = {
        for facing, (index, _, _) in VAT_TILES.items()},
     **{index: [("CustomName", "Salt Lick")] for index in PATCH_TILES + WORKED_TILES},
     **{index: [("CustomName", "Brine Spring")] for index in SPRING_TILES + SPRING_DRY_TILES},
-    # Fireplaces, as TP Core's Stone Hearth (Cauldron) tiles: the fire box stays open under the pan, as on the bare
+    # Fireplaces, as TP Core's Stone Hearth (Cauldron) tiles, the slab a crafting surface as theirs: the fire box stays open under the pan, as on the bare
     # Stone Hearth (capacity 15, TP Core's StoneHearth.FIREBOX_CAPACITY: one full bucket of brine, 11). No GroupName:
     # only the bare Stone Hearth's plain tile carries it.
     **{base + offset: sorted([("BlocksPlacement", ""), ("ContainerCapacity", "15"), ("ContainerPosition", "Low"),
-                              ("CustomName", "HearthSaltPan"), ("Facing", facing), ("IsMoveAble", ""),
+                              ("CustomName", "HearthSaltPan"), ("Facing", facing), ("GenericCraftingSurface", "true"),
+                              ("IsMoveAble", ""),
                               ("IsoType", "IsoFireplace"), ("PickUpWeight", "100"), ("container", "woodstove"),
                               ("solidtrans", "")])
        for base in PAN_LOOKS.values() for offset, facing in enumerate(PAN_FACES)},
