@@ -1,4 +1,10 @@
-# Changelog: Traditional Preservation (Salt)
+# Changelog: Traditional Preservation (Salt & Lime)
+
+## 0.1.44
+- **Renamed Traditional Preservation (Salt & Lime)** (user): its public name only, as the series' mineral mod (lime from
+  vanilla Quicklime is TP Core's from 0.1.132; Salt & Lime will add its scale and soap). The id
+  `TraditionalPreservationSalt`, folder, items, fluids, console `TPS` and save keys are unchanged.
+- **Bags of Salt tip into each other** with TP Core's Add to (0.1.132), the empty one leaving its Paper Bag.
 
 ## 0.1.43
 - the Stone Hearth (Salt Pan)'s slab is a crafting surface again, as the bare Stone Hearth's and the Stone Hearth (Cauldron)'s are

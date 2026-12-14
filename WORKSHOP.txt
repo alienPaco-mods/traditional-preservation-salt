@@ -1,4 +1,4 @@
-[h1]Traditional Preservation (Salt)[/h1]
+[h1]Traditional Preservation (Salt & Lime)[/h1]
 
 Make your own salt from the land. Find a natural salt lick, dig up the saline soil and leach it into brine in a wooden vat, or draw weak brine from its springs, and boil the brine down over a fire.
 
@@ -68,7 +68,7 @@ Packaging also saves weight. 50 salt weighs 5.0 loose, 4.0 in bags, and 3.5 in a
 Vanilla bread, pizza, pie dough, biscuits, guacamole and jarring only accept a vanilla salt shaker. A used-up shaker now leaves a Shaker (Empty) behind, and [b]Refill Salt Shaker with Evaporated Salt[/b] turns it and 2 full Evaporated Salt into a real vanilla shaker that works in all of them. [b]Refill Salt Shaker from a Bag of Salt[/b] does the same with 10 of the bag's 50 uses.
 
 [h2]Long Term Preservation Extended[/h2]
-Traditional Preservation (Salt) requires [b]Traditional Preservation (Core)[/b]: subscribe to it too. If you use Long Term Preservation Extended, also subscribe to [b]Traditional Preservation (Salt) - LTP Bridge[/b]. It requires both mods and adds:
+Traditional Preservation (Salt & Lime) requires [b]Traditional Preservation (Core)[/b]: subscribe to it too. If you use Long Term Preservation Extended, also subscribe to [b]Traditional Preservation (Salt & Lime) - LTP Bridge[/b]. It requires both mods and adds:
 [list]
 [*][b]Make Jar of Evaporated Salt:[/b] jar, lid, label, a writing tool (kept) and 2 Evaporated Salt
 [*][b]Pack Salt Sack:[/b] 50 evaporated or crushed salt + an empty sack
@@ -81,8 +81,8 @@ The jar recipe matches LTP's own amounts. All three refuse part-used Evaporated 
 [olist]
 [*]Traditional Preservation (Core)
 [*]Long Term Preservation Extended
-[*]Traditional Preservation (Salt)
-[*]Traditional Preservation (Salt) - LTP Bridge
+[*]Traditional Preservation (Salt & Lime)
+[*]Traditional Preservation (Salt & Lime) - LTP Bridge
 [/olist]
 
 [h2]Good to know[/h2]

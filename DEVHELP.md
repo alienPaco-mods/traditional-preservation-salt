@@ -1,4 +1,4 @@
-# Traditional Preservation (Salt): developer help
+# Traditional Preservation (Salt & Lime): developer help
 
 These console commands load only when the game runs in **debug mode** (launch option `-debug`). Type them into the in-game Lua console, the **Command Console** window, and press Enter. Output goes to the console and to `~/Zomboid/console.txt`.
 

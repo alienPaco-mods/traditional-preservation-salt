@@ -1,4 +1,4 @@
-# Traditional Preservation: SALT
+# Traditional Preservation: SALT & LIME
 ### The Official Player's Guide
 
 > *"When the last shaker runs dry, the earth still remembers the sea."*

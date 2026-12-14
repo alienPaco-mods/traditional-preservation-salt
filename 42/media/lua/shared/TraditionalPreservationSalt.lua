@@ -1,6 +1,7 @@
 -- Traditional Preservation (Salt): constants and the deposit bookkeeping shared by the world and the menu.
 -- Sites live in global ModData, so they keep counting while their chunk is unloaded.
 local Doors = require "TraditionalPreservationCore/Doors"
+local BulkBags = require "TraditionalPreservationCore/BulkBags"
 local Tiles = require "TraditionalPreservationSalt/Tiles"
 
 TraditionalPreservationSalt = TraditionalPreservationSalt or {}
@@ -18,6 +19,8 @@ S.SPRING_DRY_SPRITES = Tiles.SPRING_DRY
 S.SACK_ITEM = "TraditionalPreservationSalt.SalineSoilSack"
 S.SALT_ITEM = "TraditionalPreservationSalt.LooseSalt"
 S.BAG_ITEM = "TraditionalPreservationSalt.BagOfSalt"
+-- Part bags of salt tip into each other with TP Core's Add to (it never spoils), the empty one leaving its Paper Bag.
+BulkBags.add(S.BAG_ITEM)
 S.MAP_ITEM = "TraditionalPreservationSalt.SaltLickMap"
 S.EMPTY_BUCKET = "Base.BucketEmpty"
 
