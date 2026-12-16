@@ -71,5 +71,13 @@ local kind = FluidAgeing.fluidKindOf(S.LIMED_LIQUOR)
 check("limed liquor is a fluid kind that settles to Lye in a day and never ends", kind and kind.turnHours == 24
     and kind.fresh[S.LIMED_LIQUOR] == S.LYE and kind.spoiledOf[S.LYE] == S.LYE)
 check("it settles above freezing, not frozen", kind.rate(15) == 1 and kind.rate(-5) == 0)
+check("limed liquor poured into Lye clouds it: the younger age", kind.settles
+    and FluidAgeing.merge({ age = 40 }, { age = 1 }, kind).age == 1)
+carry(1)
+local old = item({ Lye = 4, PotashLiquor = 3, Water = 3 })
+old.modData[FluidAgeing.KEY] = { process = S.LYE_PROCESS, age = 50 }
+S.limeLiquor(old, character)
+check("liming a bucket that holds Lye stirs it all up: its age back to 0, the Lye still Lye",
+    old.modData[FluidAgeing.KEY].age == 0 and near(old.fc.fluids.Lye, 4) and near(old.fc.fluids.LimedPotashLiquor, 3))
 
 H.done()

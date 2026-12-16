@@ -1,5 +1,9 @@
 # Changelog: Traditional Preservation (Salt & Lime)
 
+## 0.1.48
+- **Lye can't skip its day** (user, 2026-12-16): liming a container that already holds Lye stirs the lot up, its
+  settling starts again; limed liquor poured into Lye clouds it the same way (the kind `settles`, TP Core 0.1.150).
+
 ## 0.1.47
 - **Soap, step 2: Lye** (NewChains_Design section 4): Stir In Slaked Lime on a carried container of Potash Liquor, a
   lime a 6 L of liquor (water not counted), a short dose liming its share (`TraditionalPreservationSaltLye.lua`,

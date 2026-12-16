@@ -5,6 +5,9 @@
 -- (TP Core's FluidAgeing, on this mod's own ledger; nothing in frost); the chalk goes out with the last of it, so
 -- there is nothing to wet again. Short of limes, only their share is limed; the rest stays Potash Liquor and can be
 -- limed later. Lye counts as lye in any water: soap takes its litres of Lye, the water rides along.
+-- Liming a container that already holds Lye stirs its chalk up: the whole container settles again from then (its
+-- fluidAge back to 0; the Lye in it keeps its name). Limed liquor poured into Lye clouds it the same way (the kind
+-- settles: TP Core's FluidAgeing takes the younger age).
 TraditionalPreservationSalt = TraditionalPreservationSalt or {}
 local S = TraditionalPreservationSalt
 require "TraditionalPreservationSaltPotash"
@@ -48,6 +51,7 @@ S.LYE_KIND = FluidAgeing.register({
     spoilHours = 1e7,
     fresh = { [S.LIMED_LIQUOR] = S.LYE },
     spoiled = { [S.LIMED_LIQUOR] = S.LYE },
+    settles = true,
     getLedger = function() return S.lyeLedger() end,
     keepWords = { fresh = "IGUI_TraditionalPreservationSalt_LyeSettles", turned = "IGUI_TraditionalPreservationSalt_LyeSettled" },
 }) or FluidAgeing.fluidKind(S.LYE_PROCESS)
@@ -118,5 +122,7 @@ function S.limeLiquor(item, character)
     for i = 1, used do Action.removeItem(limes[i]) end
     container:adjustSpecificFluidAmount(Fluid.Get(S.POTASH_LIQUOR), liquor - limed)
     container:addFluid(S.LIMED_LIQUOR, limed)
+    local fluidAge = item:getModData()[FluidAgeing.KEY]
+    if fluidAge and fluidAge.process == S.LYE_PROCESS then fluidAge.age = 0 end
     return limed
 end
