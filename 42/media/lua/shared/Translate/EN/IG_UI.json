@@ -110,5 +110,19 @@
   "IGUI_TraditionalPreservationSalt_LyeHelp": "Stirs %1 Slaked Lime into its %2 L of Potash Liquor: Potash Liquor (Limed). Left still for a day it settles to clear Lye over its chalk.",
   "IGUI_TraditionalPreservationSalt_LyeShort": "You carry %1 Slaked Lime: it limes %2 of the %3 L (%4 for all). The rest stays Potash Liquor.",
   "IGUI_TraditionalPreservationSalt_LyeSettles": "Settling: clear Lye in %1",
-  "IGUI_TraditionalPreservationSalt_LyeSettled": "Settled: clear Lye, the chalk under it"
+  "IGUI_TraditionalPreservationSalt_LyeSettled": "Settled: clear Lye, the chalk under it",
+  "IGUI_TraditionalPreservationSalt_SoapNoLye": "Lye goes in first: a pot or the cauldron holding Lye.",
+  "IGUI_TraditionalPreservationSalt_SoapLyeTaken": "The lye is all taken up.",
+  "IGUI_TraditionalPreservationSalt_SoapSkill": "Needs Cooking %1.",
+  "IGUI_TraditionalPreservationSalt_SoapNoFat": "You carry no Lard or Tallow.",
+  "IGUI_TraditionalPreservationSalt_SoapNoRoom": "No room in it for more soap.",
+  "IGUI_TraditionalPreservationSalt_SoapAddShort": "Puts in %1 blocks of fat for its %2 L of Lye; %3 blocks more would take up the rest. While Lye is left it doesn't boil.",
+  "IGUI_TraditionalPreservationSalt_SoapAddHelp": "Puts in %1 blocks of fat for its %2 L of Lye: %3 L of Soap Mixture, about %4 bars. Kept steaming %5 hours it turns to Soft Soap.",
+  "IGUI_TraditionalPreservationSalt_SoapTankMore": "takes %1 blocks more",
+  "IGUI_TraditionalPreservationSalt_SoapTankBars": "about %1 bars",
+  "IGUI_TraditionalPreservationSalt_SoapNoteLye": "Each block of Lard or Tallow takes %1 L of Lye. The boil starts when no Lye is left: add fat to take it up.",
+  "IGUI_TraditionalPreservationSalt_SoapNoteBoil": "Kept steaming %1 hours the mixture turns to Soft Soap. It never scorches.",
+  "IGUI_TraditionalPreservationSalt_SoapBoiling": "Soft Soap in %1",
+  "IGUI_TraditionalPreservationSalt_SoapTooCool": "too cool to boil: under %1",
+  "IGUI_TraditionalPreservationSalt_SoapNoteBoilCauldron": "Kept steaming %1 hours the mixture turns to Soft Soap; cooler it goes slower, and under %2 not at all. It never scorches."
 }

@@ -105,6 +105,8 @@ No salt is lost: what one pour leaves, the next takes. Spring brine poured in pl
 
 **Lye.** Right-click the bucket of liquor: **Stir In Slaked Lime**, one lime for every 6 L of liquor. Leave it still for a day and it settles to clear **Lye** over its chalk. Keep it away from your mouth: it is as dangerous as bleach.
 
+**Boiling soap.** Pour the lye into a pot or the Stone Hearth's cauldron and **Add Fat** (Lard or Tallow, Cooking 3): each block takes 2.5 L of lye and makes 3 L of Soap Mixture, three bars to come. When the lye is all taken up, keep it steaming 6 hours: Soft Soap. A pot takes half a block and boils only while you stay near it; the cauldron takes a whole charge's 4.8 blocks and keeps going while you are away.
+
 ## 5. Boiling
 
 Whatever boils it, brine gives **1 Evaporated Salt per litre of Brine** in it: 1 from a spring's bucket, up to 10 from a saturated one. Hover a bucket to read its strength.

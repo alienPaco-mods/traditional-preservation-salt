@@ -1,5 +1,15 @@
 # Changelog: Traditional Preservation (Salt & Lime)
 
+## 0.1.49
+- **Soap, step 3: boiling** (NewChains_Design section 4): Add Fat (vanilla Lard, Fish & Meat's Tallow at load) into
+  Lye in a Cooking Pot or Forged Pot, or TP Core's cauldron (menu and Stone Hearth Info button); 2.5 L of Lye a block,
+  counted as Lye in any water, 3 L of Soap Mixture a block (3 bars), part blocks by their share; Soap Mixture kept
+  steaming 6 h turns to Soft Soap (ItemFluid and CauldronFluid turnsHot), never scorching. Lye and water blend in the
+  cauldron. `TraditionalPreservationSaltSoap.lua`, `TPAddFat`, `TraditionalPreservationSaltSoapUI.lua`; fluids
+  `SoapMixture`, `SoftSoap`. Kit adds 5 Lard and a pot. test_soap. The cauldron boils by its heat (user): a kettle
+  watcher, nothing under 60 C, slower up to the steam at 85 C (`S.BOIL_CURVE`, save key `tpsSoapBoil`); the tank says
+  when it will be Soft Soap or that it is too cool.
+
 ## 0.1.48
 - **Lye can't skip its day** (user, 2026-12-16): liming a container that already holds Lye stirs the lot up, its
   settling starts again; limed liquor poured into Lye clouds it the same way (the kind `settles`, TP Core 0.1.150).

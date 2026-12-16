@@ -68,4 +68,46 @@ module TraditionalPreservationSalt
             diluteRatio = 0.1,
         }
     }
+
+    /* Soap (TraditionalPreservationSaltSoap.lua): fat taken up by Lye is Soap Mixture, cloudy tan; kept steaming it is
+       Soft Soap, a brown jelly. Still caustic: Hazardous, not food. Never rename them once the mod is out. */
+    fluid SoapMixture
+    {
+        ColorReference = BurlyWood,
+        DisplayName = Fluid_Name_SoapMixture,
+        Categories
+        {
+            Hazardous,
+        }
+        Properties
+        {
+            UnhappyChange = 60.0,
+        }
+        Poison
+        {
+            maxEffect = Medium,
+            minAmount = 0.2,
+            diluteRatio = 0.2,
+        }
+    }
+
+    fluid SoftSoap
+    {
+        ColorReference = Peru,
+        DisplayName = Fluid_Name_SoftSoap,
+        Categories
+        {
+            Hazardous,
+        }
+        Properties
+        {
+            UnhappyChange = 60.0,
+        }
+        Poison
+        {
+            maxEffect = Mild,
+            minAmount = 0.2,
+            diluteRatio = 0.2,
+        }
+    }
 }
