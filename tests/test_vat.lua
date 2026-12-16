@@ -439,4 +439,47 @@ check("Vat Info: frozen with liquid on the bed reads Frozen first", (function()
     return word:find("VatBandLeaching") ~= nil and frozenWord:find("VatBandFrozen") ~= nil
 end)())
 
+-- The ash charge (soap, NewChains_Design section 4): Wood Ash a layer of 4, clean water only, Potash Liquor in the tub.
+local function emptyRecord() return { layers = {}, bed = { litres = 0, brine = 0 }, tub = { litres = 0, brine = 0 } } end
+local ashBed = emptyRecord()
+check("three layers of ash go on an empty bed: potash for 12 L", S.addAsh(ashBed) and S.addAsh(ashBed) and S.addAsh(ashBed)
+    and S.chargeOf(ashBed) == S.ASH and near(S.saltLeft(ashBed), 12) and S.soluteOf(ashBed) == S.POTASH_LIQUOR)
+check("a fourth is refused: full; soil on live ash: other", S.ashRefusal(ashBed) == "full" and S.soilRefusal(ashBed) == "other")
+check("the bed takes clean water, not tainted, not brine", S.vatLiquid(ashBed, newTank({ Water = 10 })) ~= nil
+    and S.vatLiquid(ashBed, newTank({ TaintedWater = 10 })) == nil and S.vatLiquid(ashBed, newTank({ Brine = 2, Water = 8 })) == nil
+    and S.vatLiquid(ashBed, newTank({ PotashLiquor = 3, Water = 7 })) ~= nil)
+S.vatNow(ashBed, 1000)
+S.pourOnBed(ashBed, 20, 0, S.WATER)
+S.vatNow(ashBed, 1004)
+local firstPotash = ashBed.tub.brine
+check(string.format("20 L of water through 12 Wood Ash: about 12 L of Potash Liquor in the tub (%.2f), good", firstPotash),
+    firstPotash > 11 and firstPotash <= 12 and S.potashStrength(S.poolShare(ashBed.tub)) == "Good")
+local look = S.vatLook(ashBed)
+check("its look names the ash bed", look == "ashspent" or look == "ashdry")
+local litres, potash = S.drawOff(ashBed)
+local bucket = newTank({}, 30)
+S.fillFromVat(ashBed, bucket, litres, potash, S.WATER)
+check("drawn off: Potash Liquor and clean water in the container", near(bucket:parts().PotashLiquor, firstPotash)
+    and near(bucket:parts().Water, 20 - firstPotash))
+S.pourOnBed(ashBed, 10, 0, S.WATER)
+S.vatNow(ashBed, 1006)
+check(string.format("10 L more brings out what is left (%.2f L), and no more", ashBed.tub.brine), ashBed.tub.brine + firstPotash <= 12.0001)
+S.drawOff(ashBed)
+check("once spent and drawn off, soil goes on and throws the ash out", S.addSoil(ashBed) and S.chargeOf(ashBed) == S.SOIL
+    and #ashBed.layers == 1 and near(S.saltLeft(ashBed), S.SACK_SALT))
+local soilBed = emptyRecord()
+S.addSoil(soilBed)
+check("ash on live soil is refused: other", S.ashRefusal(soilBed) == "other" and not S.addAsh(soilBed))
+local oneLayer = emptyRecord()
+S.addAsh(oneLayer)
+local view = VatUI.view(oneLayer, "Open")
+check("Vat Info on ash: Ash cells, its potash in words", view.ash and VatUI.holdings(view, oneLayer)[2].name == "Ash"
+    and view.soilText:find("Potash Liquor") ~= nil)
+local judged = VatUI.dropJudge(emptyRecord(), { newItem("TraditionalPreservationCore.WoodAsh"),
+    newItem("TraditionalPreservationCore.WoodAsh"), newItem("TraditionalPreservationCore.WoodAsh"), newItem("TraditionalPreservationCore.WoodAsh"),
+    newItem("TraditionalPreservationCore.WoodAsh") }, "soil")
+check("dragging 5 Wood Ash onto the bed lays one layer of 4", #judged.take == 4 and judged.cells == 1)
+local few = VatUI.dropJudge(emptyRecord(), { newItem("TraditionalPreservationCore.WoodAsh") }, "soil")
+check("one Wood Ash alone is refused: a layer takes 4", #few.take == 0 and few.lines[1]:find("4 Wood Ash") ~= nil)
+
 H.done()

@@ -101,6 +101,8 @@ No salt is lost: what one pour leaves, the next takes. Spring brine poured in pl
 
 ---
 
+**Wood ash.** The vat also leaches **Wood Ash** from a Stone Hearth for soap: **Add Wood Ash** lays 4 as a layer (12 fill the bed), and clean water poured through comes out as **Potash Liquor**, tea-brown and not for drinking. 12 Wood Ash and 20 L of water give about 12 L of good liquor. Soil and ash don't mix: use one up, draw off the tub and throw it out before the other goes on.
+
 ## 5. Boiling
 
 Whatever boils it, brine gives **1 Evaporated Salt per litre of Brine** in it: 1 from a spring's bucket, up to 10 from a saturated one. Hover a bucket to read its strength.

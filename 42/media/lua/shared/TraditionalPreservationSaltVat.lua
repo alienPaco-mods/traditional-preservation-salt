@@ -10,7 +10,13 @@
 -- game clock, rain or shine, at any Day Length, except while the vat stands frozen (VAT_FREEZE_C at its place, TP Core's
 -- Frost; by a lit fire or banked embers it doesn't freeze): then the bed and the drip wait. Spent soil is thrown out
 -- when new soil goes on.
+-- The bed takes a charge of one kind at a time (record.charge): saline soil, or wood ash for soap (NewChains_Design
+-- section 4). Ash goes on ASH_PER_LAYER Wood Ash a layer, each layer ASH_LAYER_POTASH litres of Potash Liquor, and
+-- takes clean water only; it leaches by the same rule, so 3 layers and 20 L of water give about 12 L of good liquor,
+-- then weak, then water. The pools' brine is then litres of Potash Liquor. Another kind goes on only once the bed holds
+-- nothing live and the tub is drawn off; its spent layers are thrown out first.
 require "TraditionalPreservationSaltBrine"
+require "TraditionalPreservationSaltPotash"
 local Station = require "TraditionalPreservationCore/Station"
 local Frost = require "TraditionalPreservationCore/Frost"
 local Fire = require "TraditionalPreservationCore/Fire"
@@ -18,9 +24,9 @@ local FluidAgeing = require "TraditionalPreservationCore/FluidAgeing"
 local Tiles = require "TraditionalPreservationSalt/Tiles"
 local S = TraditionalPreservationSalt
 
--- Save key in the vat's movableData: never rename it once the mod is out. { layers = { salt left, top first },
+-- Save key in the vat's movableData: never rename it once the mod is out. { layers = { salt (or potash) left, top first },
 -- bed = { litres, brine, tainted }, tub = { litres, brine, tainted }, hour (when it was last brought up to), frost (its
--- TP Core Frost record, from the first look that knew its place) }.
+-- TP Core Frost record, from the first look that knew its place), charge (S.ASH; nil for soil, as before 0.1.46) }.
 S.VAT_KEY = "tpsVat"
 S.VAT_SACKS = 3
 S.SACK_SALT = 5
@@ -30,6 +36,12 @@ S.DRAIN_PER_HOUR = 5
 -- Water and weak brine on the bed freeze here (user, session 76): the bed and the drip wait.
 S.VAT_FREEZE_C = -2
 S.VAT_FROST = Frost.point(S.VAT_FREEZE_C)
+-- The charges (save values: never rename them).
+S.SOIL = "soil"
+S.ASH = "ash"
+S.ASH_PER_LAYER = 4          -- Wood Ash a layer
+S.ASH_LAYER_POTASH = 4       -- litres of Potash Liquor a layer of ash gives: about a Wood Ash's (0.5 kg, a tenth potash)
+local LAYER_FULL = { [S.SOIL] = S.SACK_SALT, [S.ASH] = S.ASH_LAYER_POTASH }
 -- Litres of Brine a litre of liquid picks up at one layer, by its whole litres of Brine in 10 (S.BRINE_FROM,
 -- S.STRONG_FROM): weak 0.5, brine 0.3, strong 0.2, saturated none. The old charge's 5 / 3 / 2 for a 10 L bucket.
 S.UPTAKE = { weak = 0.5, brine = 0.3, strong = 0.2 }
@@ -72,6 +84,17 @@ function S.uptake(share)
     return 0
 end
 
+-- The bed's charge: S.SOIL or S.ASH.
+function S.chargeOf(record)
+    return record.charge or S.SOIL
+end
+
+-- The fluid the bed's charge gives: Brine or Potash Liquor.
+function S.soluteOf(record)
+    return S.chargeOf(record) == S.ASH and S.POTASH_LIQUOR or S.BRINE
+end
+
+-- What is left in the bed's layers: salt for soil, litres of Potash Liquor for ash.
 function S.saltLeft(record)
     local salt = 0
     for _, layer in ipairs(record.layers) do salt = salt + layer end
@@ -91,15 +114,31 @@ function S.soilRoom(record)
     return S.VAT_SACKS - liveLayers(record)
 end
 
+-- Layers of ash that can go on now (0 under another charge still live).
+function S.ashRoom(record)
+    if S.chargeOf(record) ~= S.ASH and (liveLayers(record) > 0 or record.tub.litres > EPSILON) then return 0 end
+    return S.VAT_SACKS - liveLayers(record)
+end
+
 function S.bedRoom(record)
     return math.max(S.BED_LITRES - record.bed.litres, 0)
 end
 
--- Nil when soil can go on, else why not: "full" or "soaking" (liquid still on the bed).
-function S.soilRefusal(record)
+-- Nil when a layer of charge can go on, else why not: "soaking" (liquid still on the bed), "other" (the other kind
+-- still live in the bed, or its liquid in the tub) or "full".
+function S.chargeRefusal(record, charge)
     if record.bed.litres > EPSILON then return "soaking" end
+    if S.chargeOf(record) ~= charge and (liveLayers(record) > 0 or record.tub.litres > EPSILON) then return "other" end
     if S.soilRoom(record) <= 0 then return "full" end
     return nil
+end
+
+function S.soilRefusal(record)
+    return S.chargeRefusal(record, S.SOIL)
+end
+
+function S.ashRefusal(record)
+    return S.chargeRefusal(record, S.ASH)
 end
 
 -- Nil when liquid can be poured on, else why not: "noSoil" or "full".
@@ -109,16 +148,27 @@ function S.pourRefusal(record)
     return nil
 end
 
--- Tips a sack of soil on top, throwing out spent soil first. True if it went on.
-function S.addSoil(record)
-    if S.soilRefusal(record) then return false end
+-- Lays a layer of charge on top, throwing out spent layers first. True if it went on.
+local function addLayer(record, charge)
+    if S.chargeRefusal(record, charge) then return false end
     local kept = {}
     for _, layer in ipairs(record.layers) do
         if layer > EPSILON then table.insert(kept, layer) end
     end
-    table.insert(kept, 1, S.SACK_SALT)
+    table.insert(kept, 1, LAYER_FULL[charge])
     record.layers = kept
+    record.charge = charge ~= S.SOIL and charge or nil
     return true
+end
+
+-- Tips a sack of soil on top. True if it went on.
+function S.addSoil(record)
+    return addLayer(record, S.SOIL)
+end
+
+-- Lays ASH_PER_LAYER Wood Ash on top as a layer. True if it went on.
+function S.addAsh(record)
+    return addLayer(record, S.ASH)
 end
 
 -- Sacks' worth of soil with no salt left in it.
@@ -232,7 +282,26 @@ function S.canDrawOff(record)
     return record.tub.litres >= S.DRAW_FROM_LITRES
 end
 
--- Draws litres (or all of it) off the tub. Returns litres, litres of Brine and the rest's fluid.
+-- The liquid in a fluid container the bed takes: litres of its charge's fluid, the rest's fluid and the litres in all;
+-- nil when it takes none of it. Soil takes Brine and water, clean or tainted; ash Potash Liquor and clean water.
+function S.vatLiquid(record, container)
+    if S.chargeOf(record) == S.ASH then return S.potashLiquid(container) end
+    return S.leachLiquid(container)
+end
+
+-- True if a carried item can take the tub's liquid.
+function S.canCatch(record, item)
+    if S.chargeOf(record) == S.ASH then return S.canTakePotash(item) end
+    return S.canTakeSpringBrine(item)
+end
+
+-- Pours what drawOff gave into a fluid container, as the tub's charge makes it.
+function S.fillFromVat(record, container, litres, solute, rest)
+    if S.chargeOf(record) == S.ASH then return S.fillPotash(container, litres, solute) end
+    return S.fillWith(container, litres, solute, rest)
+end
+
+-- Draws litres (or all of it) off the tub. Returns litres, litres of Brine (or Potash Liquor) and the rest's fluid.
 function S.drawOff(record, litres)
     local tub = record.tub
     litres = math.min(litres or tub.litres, tub.litres)
@@ -244,13 +313,15 @@ function S.drawOff(record, litres)
     return litres, brine, rest
 end
 
--- The vat's look: the bed's ("none", "dry", "wet" or "spent") and the tub's ("empty", "low" or "full").
+-- The vat's look: the bed's ("none", "dry", "wet" or "spent"; "ash" before it on an ash charge, "ashdry") and the tub's
+-- ("empty", "low" or "full").
 S.TUB_FULL_FROM = 2 / 3
 function S.vatLook(record)
     local soil = "none"
     if #record.layers > 0 then
         soil = record.bed.litres > EPSILON and "wet" or (S.saltLeft(record) > EPSILON and "dry" or "spent")
     end
+    if S.chargeOf(record) == S.ASH then soil = "ash" .. soil end
     local tub = "empty"
     if record.tub.litres > EPSILON then
         tub = record.tub.litres >= S.TUB_LITRES * S.TUB_FULL_FROM and "full" or "low"

@@ -68,5 +68,9 @@ run("give", "sack", 2)
 run("give", "forgedBucket")
 check("give spawns sacks of soil and a Forged Bucket", #player.given == 3
     and player.given[1] == "TraditionalPreservationSalt.SalineSoilSack" and player.given[3] == "Base.BucketForged")
+local before = #player.given
+run("kit", "soap")
+check("kit(\"soap\") gives 12 Wood Ash and 2 buckets", #player.given == before + 14)
+check("an unknown kit lists them", run("kit", "?"):find("soap", 1, true) ~= nil)
 
 H.done()

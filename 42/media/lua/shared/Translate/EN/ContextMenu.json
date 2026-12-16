@@ -14,5 +14,10 @@
   "ContextMenu_TraditionalPreservationSalt_AddSoil": "Add Saline Soil",
   "ContextMenu_TraditionalPreservationSalt_PourOnSoil": "Pour onto the Soil",
   "ContextMenu_TraditionalPreservationSalt_DrawOffBrine": "Draw Off Brine",
-  "ContextMenu_TraditionalPreservationSalt_ThrowOutSpent": "Throw Out Spent Soil (%1)"
+  "ContextMenu_TraditionalPreservationSalt_ThrowOutSpent": "Throw Out Spent Soil (%1)",
+  "ContextMenu_TraditionalPreservationSalt_ThrowOutSpentAsh": "Throw Out Spent Ash (%1)",
+  "ContextMenu_TraditionalPreservationSalt_DrawOffPotash": "Draw Off Potash Liquor",
+  "ContextMenu_TraditionalPreservationSalt_PotashItem": "%1 (%2 L, %3 L of Potash Liquor)",
+  "ContextMenu_TraditionalPreservationSalt_AddAsh": "Add Wood Ash (%1)",
+  "ContextMenu_TraditionalPreservationSalt_PourOnAsh": "Pour onto the Ash"
 }

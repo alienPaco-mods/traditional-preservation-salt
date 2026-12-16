@@ -1,5 +1,13 @@
 # Changelog: Traditional Preservation (Salt & Lime)
 
+## 0.1.46
+- **Soap, step 1: the Leaching Vat leaches wood ash** (user, 2026-12-16; NewChains_Design section 4; Core 0.1.149's
+  Wood Ash): a charge of one kind at a time (`record.charge`, `S.ASH`): Add Wood Ash (4 a layer, potash for 4 L),
+  Pour onto the Ash (clean water), Draw Off Potash Liquor, Throw Out Spent Ash; 12 Wood Ash and 20 L give about 12 L
+  of Potash Liquor, good. New fluid `PotashLiquor` (Hazardous, mild poison), `TraditionalPreservationSaltPotash.lua`.
+  Vat Info and the menu follow the charge. The ash bed shows the soil's tiles for now (mock art/vat_ash_mock.png).
+  Console `TPS.kit("soap")`; `TPS.vat()` names the charge. test_vat's ash checks.
+
 ## 0.1.45
 - A sealed **Box of Salt Bags** counts as its 5 Bag of Salt in TP Core's Base Ledger (Core 0.1.147).
 

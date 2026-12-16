@@ -1,0 +1,26 @@
+module TraditionalPreservationSalt
+{
+    /* Soap (TraditionalPreservationSaltPotash.lua, NewChains_Design section 4): clean water run through wood ash on the
+       Leaching Vat comes out as Potash Liquor in water, tea-brown. Caustic: Hazardous, and a mild poison as vanilla's
+       Bleach is a deadly one. Never rename it once the mod is out: saves hold the name. */
+    fluid PotashLiquor
+    {
+        ColorReference = Sienna,
+        DisplayName = Fluid_Name_PotashLiquor,
+        Categories
+        {
+            Hazardous,
+        }
+        Properties
+        {
+            ThirstChange = -10.0,
+            UnhappyChange = 40.0,
+        }
+        Poison
+        {
+            maxEffect = Mild,
+            minAmount = 0.2,
+            diluteRatio = 0.2,
+        }
+    }
+}
