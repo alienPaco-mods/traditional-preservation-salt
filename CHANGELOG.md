@@ -1,5 +1,8 @@
 # Changelog: Traditional Preservation (Salt & Lime)
 
+## 0.1.45
+- A sealed **Box of Salt Bags** counts as its 5 Bag of Salt in TP Core's Base Ledger (Core 0.1.147).
+
 ## 0.1.44
 - **Renamed Traditional Preservation (Salt & Lime)** (user): its public name only, as the series' mineral mod (lime from
   vanilla Quicklime is TP Core's from 0.1.132; Salt & Lime will add its scale and soap). The id

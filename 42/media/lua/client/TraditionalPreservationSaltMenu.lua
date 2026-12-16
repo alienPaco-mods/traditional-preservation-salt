@@ -1,10 +1,15 @@
--- Traditional Preservation (Salt): the right-click option on a lick: dig a soil tile, fill a container at a spring.
+-- Traditional Preservation (Salt): the right-click option on a lick: dig a soil tile, fill a container at a spring;
+-- and the Base Ledger's count of a Box of Salt Bags.
 require "TraditionalPreservationSalt"
 require "TimedActions/TPDigSalineSoil"
 require "TimedActions/TPFillSpringBrine"
 require "Moveables/ISMoveableSpriteProps"
 local UI = require "TraditionalPreservationCore/UI"
 local S = TraditionalPreservationSalt
+local BaseLedgerLook = require "TraditionalPreservationCore/BaseLedgerLook"
+
+-- TP Core's Base Ledger counts a sealed Box of Salt Bags as the 5 bags in it.
+BaseLedgerLook.countPacked("TraditionalPreservationSalt.BoxOfSaltBags", S.BAG_ITEM, 5)
 
 local function isShovel(item)
     return not item:isBroken() and item:hasTag(ItemTag.TAKE_DIRT)
