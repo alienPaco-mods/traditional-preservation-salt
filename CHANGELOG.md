@@ -1,5 +1,14 @@
 # Changelog: Traditional Preservation (Salt & Lime)
 
+## 0.1.51
+- **Soap, step 5: curing** (NewChains_Design section 4; the soap chain is complete): Soap (Curing) on TP Core's Drying
+  Frame (Rack.kind "soap", frame only): 28 days at 15 C+, the agreed table (0 C none, 5-10 C half), still air and damp
+  over 80 percent halve it, rain in the open stops it, by a fire at its heat; never spoils; cured, vanilla Soap (a part
+  bar its share of the uses). Its own ledger (`soapCure`, weather in `TraditionalPreservationSaltSoapWorld.lua`, the
+  lye's too, renamed from LyeWorld). Off the frame a third as fast by the clock (hourly looks, tooltip). The frame's
+  look A (bars on a board along the rail), tiles 140-171, curing and cured (`tools/soap_rack_art.py`, 22 rows). Frame
+  window rows and band (`TraditionalPreservationSaltCuringUI.lua`). Console `TPS.cureSoap(days)`. test_curing.
+
 ## 0.1.50
 - **Soap, step 4: salting out, the mold and Cut Soap** (NewChains_Design section 4): Stir In Salt on Soft Soap (3 salt a
   litre, TP Core's Uses; a short dose salts its share), Soft Soap (Salted) steaming 1 h to Soap Curd and Spent Lye

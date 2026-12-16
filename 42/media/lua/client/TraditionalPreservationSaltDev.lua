@@ -86,6 +86,7 @@ function TPS.help()
     say("TPS.panInfo()       the nearest Stone Hearth with the salt pan: fire, litres, salt, heat, when it is dry")
     say("TPS.pan(l, brine, c) set its pan: l litres (0 empties it, salt too) of which brine litres are Brine, at c degrees (default 30 L, 3 L Brine: three spring buckets, 20 C); TPS.pan(0, 5) leaves a dry crust of 5 salt")
     say("TPS.buckets()       the Brine in every bucket, boiling bucket and crust in your main inventory")
+    say("TPS.cureSoap(days)  carried Soap (Curing) bars cure that many days more at full speed (default 7); cured, each is vanilla Soap")
     say("TPS.vat(hours)      the nearest Leaching Vat: its charge (soil or ash), each layer's salt or potash, the liquid soaking, the tub; hours: let it drain that long now")
     say("Changes show on the ground within an in-game minute.")
 end
@@ -296,6 +297,22 @@ function TPS.vat(hours)
         say(string.format("Frozen %.1f h in all (freezes at %g C)%s", record.frost.age, S.VAT_FREEZE_C,
             S.vatFrozen(record) and ": frozen now, the bed and the drip wait" or ""))
     end
+end
+
+-- Carried Soap (Curing) bars cure days more at full speed, then are looked at: cured, they are vanilla Soap.
+function TPS.cureSoap(days)
+    require "TraditionalPreservationSaltCuring"
+    local bars = getPlayer():getInventory():getAllTypeRecurse(S.SOAP_CURING)
+    local seen, at = {}, now()
+    for i = 0, bars:size() - 1 do table.insert(seen, bars:get(i)) end
+    local cured = 0
+    for _, bar in ipairs(seen) do
+        local modData = bar:getModData()
+        modData[S.CURED_KEY] = (modData[S.CURED_KEY] or 0) + (days or 7) * 24
+        modData[S.CURED_AT_KEY] = at
+        if S.cureLook(bar, at) ~= bar then cured = cured + 1 end
+    end
+    say(string.format("%d Soap (Curing) %d days on, %d now Soap.", #seen, days or 7, cured))
 end
 
 -- What the salt pan takes, by kind.

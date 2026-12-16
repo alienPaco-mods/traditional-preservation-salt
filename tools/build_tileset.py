@@ -32,7 +32,7 @@ import salt_pan_tiles as pan_art  # noqa: E402
 
 NAME = "traditionalpreservationsalt"
 TILESET = NAME + "_01"
-COLUMNS, ROWS = 8, 18
+COLUMNS, ROWS = 8, 22
 PAGE_SIZE = 2048  # the vat's looks (tiles 96 on) no longer fit on 1024
 SUPERSAMPLE = 4
 
@@ -128,6 +128,10 @@ VAT_LOOK_NAMES = ([f"{soil}:{tub}" for soil in ("dry", "wet", "spent") for tub i
                   + [f"{soil}:{tub}" for soil in ("ashdry", "ashwet", "ashspent") for tub in TUB_LEVELS]
                   + ["ashnone:low", "ashnone:full"])
 VAT_LOOKS = {name: VAT_LOOK_FIRST + 2 * i for i, name in enumerate(VAT_LOOK_NAMES)}
+# Soap curing on TP Core's Drying Frame (tools/soap_rack_art.py): a tile for each frame spot, by its look (curing,
+# cured: soap_rack_art.LOOKS) and facing, from SOAP_SPOTS (soap_spot).
+SOAP_SPOTS = 140
+SOAP_FACES = 2
 # Indexed by side mask.
 PATCH_TILES = (1, 4, 5, *range(12, 25))
 WORKED_TILES = (6, 7, 8, *range(25, 38))
@@ -643,6 +647,12 @@ def write_textures(folder, game):
     paint_empty_shaker_texture(Image.open(models / "SaltPepper.png")).save(folder / "ShakerEmptyModel.png")
 
 
+def soap_spot(look, slot, face):
+    """A frame spot's soap tile: look 0 curing, 1 cured; slot 0 to 7; face 0 S, 1 E."""
+    import soap_rack_art
+    return SOAP_SPOTS + (look * len(soap_rack_art.rack.SLOTS) + slot) * SOAP_FACES + face
+
+
 def lua_tiles():
     prefix = TILESET + "_"
     vats = [prefix + str(tiles[0]) for tiles in VAT_TILES.values()]
@@ -661,7 +671,21 @@ def lua_tiles():
         "PAN_LOOKS": PAN_LOOKS,
         "PAN_SPRITES": [prefix + str(base + offset) for base in PAN_LOOKS.values() for offset in range(len(PAN_FACES))],
         "PAN_SURFACES": PAN_SURFACES,
+        "SOAP_SPOTS": SOAP_SPOTS,
+        "SOAP_LOOKS": 2,
+        "FRAME_SPOTS": 8,
+        "FACE_COUNT": SOAP_FACES,
     }
+
+
+def soap_tiles():
+    import soap_rack_art
+    tiles = {}
+    for face in range(SOAP_FACES):
+        for look in range(len(soap_rack_art.LOOKS)):
+            for slot in range(len(soap_rack_art.rack.SLOTS)):
+                tiles[soap_spot(look, slot, face)] = soap_rack_art.spot_overlay(face, slot, look)
+    return tiles
 
 
 def main():
@@ -694,6 +718,7 @@ def main():
         **{index: paint_spring(mask) for mask, index in enumerate(SPRING_TILES)},
         **{index: paint_spring(mask, dry=True) for mask, index in enumerate(SPRING_DRY_TILES)},
         **pan_tiles,
+        **soap_tiles(),
     }, NAME, TILESET, PAGE_SIZE)
     pzart.write_tiles(media / f"{NAME}.tiles", [(TILESET, COLUMNS, ROWS)], TILE_PROPS)
     pzart.write_build_icon(paint_vat(quarter_turn=True), media / "textures" / "Item_LeachingVat.png")

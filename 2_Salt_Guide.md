@@ -109,6 +109,8 @@ No salt is lost: what one pour leaves, the next takes. Spring brine poured in pl
 
 **Hard soap.** **Stir In Salt** on the Soft Soap, 3 salt a litre, and keep it steaming an hour: the curd rises on the spent lye. **Take the Curd** into empty Wooden Brick Molds, six bars a mold, and let it set a day. **Cut Soap** with a knife: bars of Soap (Curing), and the mold back. Pour the spent lye away; it is good for nothing.
 
+**Curing.** Lay the bars on a Drying Frame: about four weeks somewhere airy and mild (15 C or warmer), half as fast in the cool or in still air, stopped by frost and by rain in the open. They never spoil, and once cured they are ordinary soap. Bars kept in a crate cure too, three times slower.
+
 ## 5. Boiling
 
 Whatever boils it, brine gives **1 Evaporated Salt per litre of Brine** in it: 1 from a spring's bucket, up to 10 from a saturated one. Hover a bucket to read its strength.

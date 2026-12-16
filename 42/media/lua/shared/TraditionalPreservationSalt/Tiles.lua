@@ -5,7 +5,7 @@ return {
     SHEETS = {
         {
             prefix = "traditionalpreservationsalt_01_",
-            tiles = 144,
+            tiles = 176,
         },
     },
     STATIONS = { "traditionalpreservationsalt_01_0", "traditionalpreservationsalt_01_9" },
@@ -59,4 +59,8 @@ return {
         Still = 90,
         Boiling = 92,
     },
+    SOAP_SPOTS = 140,
+    SOAP_LOOKS = 2,
+    FRAME_SPOTS = 8,
+    FACE_COUNT = 2,
 }

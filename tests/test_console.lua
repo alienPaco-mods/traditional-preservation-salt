@@ -72,5 +72,7 @@ local before = #player.given
 run("kit", "soap")
 check("kit(\"soap\") gives the whole chain: 12 Wood Ash, 2 buckets, 2 Slaked Lime, 5 Lard, a pot, salt, 3 molds, a knife", #player.given == before + 27)
 check("an unknown kit lists them", run("kit", "?"):find("soap", 1, true) ~= nil)
+player:getInventory().getAllTypeRecurse = function() return H.list({}) end
+check("cureSoap with no bars carried says so", run("cureSoap", 7):find("0 Soap (Curing)", 1, true) ~= nil)
 
 H.done()
