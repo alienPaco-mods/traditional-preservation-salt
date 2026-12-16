@@ -94,13 +94,16 @@ local function view(station, rack, place)
         end
     end
     local ledgerPlace = S.cureLedgerPlace(place)
-    local stationRows = {}
-    if S.CURE_OUTSIDE_AIR[ledgerPlace] then
-        table.insert(stationRows, { KEY .. "SoapDamp", UI.percent(ledger.soapHumidity or 0) })
-    else
-        table.insert(stationRows, { KEY .. "SoapAir", getText(KEY .. "SoapStillAir") })
+    -- Its rows and notes only where soap can lie (the Drying Frame): an empty rack shows every kind's.
+    local stationRows, notes = {}, {}
+    if hanger and hanger.name == "frame" then
+        if S.CURE_OUTSIDE_AIR[ledgerPlace] then
+            table.insert(stationRows, { KEY .. "SoapDamp", UI.percent(ledger.soapHumidity or 0) })
+        elseif not Rack.firesideOf(station, now()) then
+            table.insert(stationRows, { KEY .. "SoapAir", getText(KEY .. "SoapStillAir") })
+        end
+        notes = { getText(KEY .. "SoapNoteDrag"), getText(KEY .. "SoapNoteCure") }
     end
-    local notes = { getText(KEY .. "SoapNoteDrag"), getText(KEY .. "SoapNoteCure") }
     return { band = band(rows), place = place, temperature = Weather.placeTemperature(ledger, ledgerPlace),
         stationRows = stationRows, holding = holding(rack, hanger), pieces = rows, notes = notes,
         doneIds = Rack.pieceIds(rack, true), allIds = Rack.pieceIds(rack), waitText = waitText(rack),

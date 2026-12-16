@@ -1,5 +1,10 @@
 # Changelog: Traditional Preservation (Salt & Lime)
 
+## 0.1.52
+- **Soap's rows only on a Drying Frame** (long save, day 233): an empty rack shows every kind's rows, so soap's Damp /
+  Air rows and its notes showed on Hanging Beams and the Gantry, where soap can't lie; and *Air: still* by a fire,
+  which draws the air. Now on the frame only, and no still-air row by a fire.
+
 ## 0.1.51
 - **Soap, step 5: curing** (NewChains_Design section 4; the soap chain is complete): Soap (Curing) on TP Core's Drying
   Frame (Rack.kind "soap", frame only): 28 days at 15 C+, the agreed table (0 C none, 5-10 C half), still air and damp
