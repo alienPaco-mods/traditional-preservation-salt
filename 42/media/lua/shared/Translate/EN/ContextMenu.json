@@ -19,5 +19,6 @@
   "ContextMenu_TraditionalPreservationSalt_DrawOffPotash": "Draw Off Potash Liquor",
   "ContextMenu_TraditionalPreservationSalt_PotashItem": "%1 (%2 L, %3 L of Potash Liquor)",
   "ContextMenu_TraditionalPreservationSalt_AddAsh": "Add Wood Ash (%1)",
-  "ContextMenu_TraditionalPreservationSalt_PourOnAsh": "Pour onto the Ash"
+  "ContextMenu_TraditionalPreservationSalt_PourOnAsh": "Pour onto the Ash",
+  "ContextMenu_TraditionalPreservationSalt_LimeLiquor": "Stir In Slaked Lime"
 }

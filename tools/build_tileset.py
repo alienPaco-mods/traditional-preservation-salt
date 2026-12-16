@@ -32,7 +32,7 @@ import salt_pan_tiles as pan_art  # noqa: E402
 
 NAME = "traditionalpreservationsalt"
 TILESET = NAME + "_01"
-COLUMNS, ROWS = 8, 15
+COLUMNS, ROWS = 8, 18
 PAGE_SIZE = 2048  # the vat's looks (tiles 96 on) no longer fit on 1024
 SUPERSAMPLE = 4
 
@@ -81,7 +81,11 @@ TUB_LUG_HEIGHT = 6.0  # pixels the end staves stand above the rim
 TUB_LEVELS = {"empty": 0.0, "low": 0.35, "full": 0.9}
 BRINE = (138, 126, 90)
 DRIP = (150, 170, 176)
-SOILS = {"dry": DRY_SOIL, "wet": WET_SOIL, "spent": SPENT_SOIL}
+SOILS = {"dry": DRY_SOIL, "wet": WET_SOIL, "spent": SPENT_SOIL,
+         # Wood ash for soap (mock WIP/TPCore/art/vat_ash_mock.png, user's go session 104): pale grey dry, dark wet,
+         # grey-white washed out; its tub holds Potash Liquor.
+         "ashdry": (172, 170, 164), "ashwet": (78, 76, 72), "ashspent": (204, 200, 190)}
+POTASH = (150, 104, 52)
 SHADOW = (0, 0, 0, 90)
 
 # The empty shaker is vanilla's. The cap's lower edge runs from this point on the icon at this slope.
@@ -120,7 +124,9 @@ VAT_FACES = ("E", "S")
 # The vat's looks (TraditionalPreservationSaltVat's S.vatLook): "soil:tub", a tile a facing (E, then S) from
 # VAT_LOOK_FIRST. An empty bed with an empty tub is the bare vat.
 VAT_LOOK_FIRST = 96
-VAT_LOOK_NAMES = [f"{soil}:{tub}" for soil in ("dry", "wet", "spent") for tub in TUB_LEVELS] + ["none:low", "none:full"]
+VAT_LOOK_NAMES = ([f"{soil}:{tub}" for soil in ("dry", "wet", "spent") for tub in TUB_LEVELS] + ["none:low", "none:full"]
+                  + [f"{soil}:{tub}" for soil in ("ashdry", "ashwet", "ashspent") for tub in TUB_LEVELS]
+                  + ["ashnone:low", "ashnone:full"])
 VAT_LOOKS = {name: VAT_LOOK_FIRST + 2 * i for i, name in enumerate(VAT_LOOK_NAMES)}
 # Indexed by side mask.
 PATCH_TILES = (1, 4, 5, *range(12, 25))
@@ -276,7 +282,7 @@ def paint_soil(draw, soil):
         draw.ellipse([x - r, y - r * 0.6, x + r, y + r * 0.6], fill=tint(soil, rng.uniform(0.72, 1.2)))
 
 
-def paint_tub(draw, level, dripping):
+def paint_tub(draw, level, dripping, liquid=None):
     """The catch tub under the keel's spout, lit from the left like everything else; level 0 to 1."""
     s = SUPERSAMPLE
     rng = random.Random(VAT_SEED + 7)
@@ -306,7 +312,7 @@ def paint_tub(draw, level, dripping):
     draw.polygon([at(a, floor_z, 0.96) for a in angles], fill=tint(INSIDE_WOOD, 0.85))
     if level > 0:
         z = floor_z + (h - 1.4 - floor_z) * level
-        draw.polygon([at(a, z, 0.98) for a in angles], fill=tint(BRINE, 1.0))
+        draw.polygon([at(a, z, 0.98) for a in angles], fill=tint(liquid or BRINE, 1.0))
     # The near staves with their seams and grain.
     for i in range(steps):
         a0, a1 = angles[i], angles[(i + 1) % steps]
@@ -370,7 +376,7 @@ def paint_vat(soil=None, tub="empty", quarter_turn=False):
                  (bottom(back, -keel), bottom(front, -keel)), SIDE_BOARDS, INSIDE_WOOD, inside_side)
     paint_boards(draw, rng, (rim(rim_back, width), rim(rim_back, -width)),
                  (bottom(back, keel), bottom(back, -keel)), 4, INSIDE_WOOD, inside_end)
-    if soil:
+    if soil and soil in SOILS:
         paint_soil(draw, SOILS[soil])
     paint_boards(draw, rng, (rim(rim_back, width), rim(rim_front, width)),
                  (bottom(back, keel), bottom(front, keel)), SIDE_BOARDS, side_wood, 1.0)
@@ -390,7 +396,8 @@ def paint_vat(soil=None, tub="empty", quarter_turn=False):
     paint_log(draw, rng, (rim_back, width, RIM_Z), (back, keel, KEEL_Z), BATTEN_RADIUS, LOG, cap=False)
     paint_rim(draw, rng, rim_back, rim_front, width, side_wood, end_wood)
 
-    paint_tub(draw, TUB_LEVELS[tub], soil == "wet")
+    ash = soil is not None and soil.startswith("ash")
+    paint_tub(draw, TUB_LEVELS[tub], soil in ("wet", "ashwet"), POTASH if ash else None)
 
     # The charred prop along the near side, then the frame in front of the trough.
     paint_log(draw, rng, (back - 0.02, 0.34, 20), (front + 0.1, 0.27, 3), SILL_RADIUS, CHARRED_LOG)
@@ -407,6 +414,8 @@ def paint_vat(soil=None, tub="empty", quarter_turn=False):
 def paint_look(name, face):
     """A VAT_LOOKS tile: "soil:tub" for a facing."""
     soil, tub = name.split(":")
+    if soil == "ashnone":
+        return paint_vat("ashnone", tub, quarter_turn=(face == "S"))
     return paint_vat(None if soil == "none" else soil, tub, quarter_turn=(face == "S"))
 
 

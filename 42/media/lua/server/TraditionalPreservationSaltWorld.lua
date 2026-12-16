@@ -205,8 +205,7 @@ local VAT_FACE = { [Tiles.PREFIX .. "0"] = 0, [Tiles.PREFIX .. "9"] = 1 }
 
 function World.vatSprite(station, record)
     local soil, tub = S.vatLook(record)
-    -- An ash bed shows the soil's look until its own tiles are drawn (art/vat_ash_mock.png, waiting for a go).
-    local base = Tiles.VAT_LOOKS[soil .. ":" .. tub] or Tiles.VAT_LOOKS[soil:gsub("^ash", "") .. ":" .. tub]
+    local base = Tiles.VAT_LOOKS[soil .. ":" .. tub]
     local face = VAT_FACE[station:getSprite():getName()]
     return base and face and Tiles.PREFIX .. (base + face) or nil
 end

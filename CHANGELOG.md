@@ -1,5 +1,15 @@
 # Changelog: Traditional Preservation (Salt & Lime)
 
+## 0.1.47
+- **Soap, step 2: Lye** (NewChains_Design section 4): Stir In Slaked Lime on a carried container of Potash Liquor, a
+  lime a 6 L of liquor (water not counted), a short dose liming its share (`TraditionalPreservationSaltLye.lua`,
+  `TPLimeLiquor`, menu `TraditionalPreservationSaltLyeUI.lua`); Potash Liquor (Limed) settles to Lye in a day on its own
+  ledger (TP Core's FluidAgeing, `lyeSettle`; weather from `TraditionalPreservationSaltLyeWorld.lua`). New fluids
+  `LimedPotashLiquor`, `Lye`. test_lye.
+- **The ash bed's tiles** (mock art/vat_ash_mock.png, user's go): grey ash dry, wet and spent, the tub tea-brown with
+  Potash Liquor; tiles 118-139 (`tools/build_tileset.py`, 18 rows).
+- `TPS.kit("soap")` adds 2 Slaked Lime.
+
 ## 0.1.46
 - **Soap, step 1: the Leaching Vat leaches wood ash** (user, 2026-12-16; NewChains_Design section 4; Core 0.1.149's
   Wood Ash): a charge of one kind at a time (`record.charge`, `S.ASH`): Add Wood Ash (4 a layer, potash for 4 L),

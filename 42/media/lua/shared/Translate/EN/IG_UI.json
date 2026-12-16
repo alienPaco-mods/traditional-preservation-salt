@@ -103,5 +103,12 @@
   "IGUI_TraditionalPreservationSalt_PanDryBanked": "slowly, banked",
   "IGUI_TraditionalPreservationSalt_PanDropTakes": "The salt pan takes brine only.",
   "IGUI_TraditionalPreservationSalt_PanDropPour": "Pour in %1 L (%2 L of Brine)",
-  "IGUI_TraditionalPreservationSalt_PanDragHint": "Drag buckets of brine onto the pan to pour them in."
+  "IGUI_TraditionalPreservationSalt_PanDragHint": "Drag buckets of brine onto the pan to pour them in.",
+  "IGUI_TraditionalPreservationSalt_LyeNoLiquor": "No Potash Liquor in it to lime.",
+  "IGUI_TraditionalPreservationSalt_LyeNotLiquor": "Potash Liquor and clean water only: nothing else in it.",
+  "IGUI_TraditionalPreservationSalt_LyeNoLime": "%1 Slaked Lime for its %2 L of Potash Liquor (6 L each); you carry none.",
+  "IGUI_TraditionalPreservationSalt_LyeHelp": "Stirs %1 Slaked Lime into its %2 L of Potash Liquor: Potash Liquor (Limed). Left still for a day it settles to clear Lye over its chalk.",
+  "IGUI_TraditionalPreservationSalt_LyeShort": "You carry %1 Slaked Lime: it limes %2 of the %3 L (%4 for all). The rest stays Potash Liquor.",
+  "IGUI_TraditionalPreservationSalt_LyeSettles": "Settling: clear Lye in %1",
+  "IGUI_TraditionalPreservationSalt_LyeSettled": "Settled: clear Lye, the chalk under it"
 }

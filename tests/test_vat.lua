@@ -455,7 +455,8 @@ local firstPotash = ashBed.tub.brine
 check(string.format("20 L of water through 12 Wood Ash: about 12 L of Potash Liquor in the tub (%.2f), good", firstPotash),
     firstPotash > 11 and firstPotash <= 12 and S.potashStrength(S.poolShare(ashBed.tub)) == "Good")
 local look = S.vatLook(ashBed)
-check("its look names the ash bed", look == "ashspent" or look == "ashdry")
+check("its look names the ash bed, and the World has its tile", (look == "ashspent" or look == "ashdry")
+    and World.vatSprite(vatAt(9, 40), ashBed) ~= nil)
 local litres, potash = S.drawOff(ashBed)
 local bucket = newTank({}, 30)
 S.fillFromVat(ashBed, bucket, litres, potash, S.WATER)

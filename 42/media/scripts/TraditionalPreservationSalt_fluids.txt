@@ -23,4 +23,49 @@ module TraditionalPreservationSalt
             diluteRatio = 0.2,
         }
     }
+
+    /* Lye (TraditionalPreservationSaltLye.lua): Potash Liquor with Slaked Lime stirred in is LimedPotashLiquor, cloudy
+       with chalk; left still a day it settles (TP Core's FluidAgeing) to clear Lye. Lye is as caustic as vanilla's
+       Bleach is poisonous. Never rename them once the mod is out. */
+    fluid LimedPotashLiquor
+    {
+        ColorReference = Tan,
+        DisplayName = Fluid_Name_LimedPotashLiquor,
+        Categories
+        {
+            Hazardous,
+        }
+        Properties
+        {
+            ThirstChange = -10.0,
+            UnhappyChange = 40.0,
+        }
+        Poison
+        {
+            maxEffect = Medium,
+            minAmount = 0.2,
+            diluteRatio = 0.2,
+        }
+    }
+
+    fluid Lye
+    {
+        ColorReference = PaleGoldenrod,
+        DisplayName = Fluid_Name_Lye,
+        Categories
+        {
+            Hazardous,
+        }
+        Properties
+        {
+            ThirstChange = -20.0,
+            UnhappyChange = 60.0,
+        }
+        Poison
+        {
+            maxEffect = Deadly,
+            minAmount = 0.2,
+            diluteRatio = 0.1,
+        }
+    }
 }
