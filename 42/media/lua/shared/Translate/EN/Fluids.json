@@ -3,5 +3,8 @@
   "Fluid_Name_LimedPotashLiquor": "Potash Liquor (Limed)",
   "Fluid_Name_Lye": "Lye",
   "Fluid_Name_SoapMixture": "Soap Mixture",
-  "Fluid_Name_SoftSoap": "Soft Soap"
+  "Fluid_Name_SoftSoap": "Soft Soap",
+  "Fluid_Name_SaltedSoap": "Soft Soap (Salted)",
+  "Fluid_Name_SoapCurd": "Soap Curd and Spent Lye",
+  "Fluid_Name_SpentLye": "Spent Lye"
 }

@@ -1,5 +1,14 @@
 # Changelog: Traditional Preservation (Salt & Lime)
 
+## 0.1.50
+- **Soap, step 4: salting out, the mold and Cut Soap** (NewChains_Design section 4): Stir In Salt on Soft Soap (3 salt a
+  litre, TP Core's Uses; a short dose salts its share), Soft Soap (Salted) steaming 1 h to Soap Curd and Spent Lye
+  (a litre a bar), Take the Curd into empty Wooden Brick Molds (6 bars a mold: Mold of Soap; 0.5 L Spent Lye a bar
+  left), the mold sets 24 h, Cut Soap (a knife) gives Soap (Curing) bars, a part bar by its share, and the mold back.
+  Pot and cauldron (menu, Info buttons, tank words, notes). Items `SoapMould`, `SoapCuring` (icons from
+  `tools/soap_icons.py`, the mock's picks); fluids `SaltedSoap`, `SoapCurd`, `SpentLye`; action `TPSoapWork`.
+  The kit now covers the whole chain. test_soap.
+
 ## 0.1.49
 - **Soap, step 3: boiling** (NewChains_Design section 4): Add Fat (vanilla Lard, Fish & Meat's Tallow at load) into
   Lye in a Cooking Pot or Forged Pot, or TP Core's cauldron (menu and Stone Hearth Info button); 2.5 L of Lye a block,

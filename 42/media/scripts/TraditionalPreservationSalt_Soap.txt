@@ -1,0 +1,32 @@
+module TraditionalPreservationSalt
+{
+    imports
+    {
+        Base,
+    }
+
+    /* Soap (TraditionalPreservationSaltSoap.lua, NewChains_Design section 4). Take the Curd fills a carried vanilla
+       Wooden Brick Mold with up to 6 bars of soap curd: a Mold of Soap, which sets a day; Cut Soap (a knife) turns it
+       into Soap (Curing) bars and gives the mold back. Its weight is set by what is in it. */
+    item SoapMould
+    {
+        DisplayCategory = Household,
+        ItemType = base:normal,
+        Weight = 1.8,
+        Icon = SoapMould,
+        WorldStaticModel = WoodenBrickMold,
+        Tooltip = Tooltip_TraditionalPreservationSalt_SoapMould,
+    }
+
+    /* A bar cut from the mold, still soft and wet with about a third water: cured (dried) it is vanilla's Soap (Base.Soap2,
+       0.2). A part bar holds its share of a bar (modData), and cures to a Soap with that share of its uses. */
+    item SoapCuring
+    {
+        DisplayCategory = Household,
+        ItemType = base:normal,
+        Weight = 0.3,
+        Icon = SoapCuring,
+        WorldStaticModel = Soap,
+        Tooltip = Tooltip_TraditionalPreservationSalt_SoapCuring,
+    }
+}

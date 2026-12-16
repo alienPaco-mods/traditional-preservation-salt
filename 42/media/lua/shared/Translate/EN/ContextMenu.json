@@ -21,5 +21,8 @@
   "ContextMenu_TraditionalPreservationSalt_AddAsh": "Add Wood Ash (%1)",
   "ContextMenu_TraditionalPreservationSalt_PourOnAsh": "Pour onto the Ash",
   "ContextMenu_TraditionalPreservationSalt_LimeLiquor": "Stir In Slaked Lime",
-  "ContextMenu_TraditionalPreservationSalt_AddFat": "Add Fat"
+  "ContextMenu_TraditionalPreservationSalt_AddFat": "Add Fat",
+  "ContextMenu_TraditionalPreservationSalt_StirInSalt": "Stir In Salt",
+  "ContextMenu_TraditionalPreservationSalt_TakeCurd": "Take the Curd",
+  "ContextMenu_TraditionalPreservationSalt_CutSoap": "Cut Soap"
 }

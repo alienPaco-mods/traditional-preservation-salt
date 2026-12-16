@@ -107,6 +107,8 @@ No salt is lost: what one pour leaves, the next takes. Spring brine poured in pl
 
 **Boiling soap.** Pour the lye into a pot or the Stone Hearth's cauldron and **Add Fat** (Lard or Tallow, Cooking 3): each block takes 2.5 L of lye and makes 3 L of Soap Mixture, three bars to come. When the lye is all taken up, keep it steaming 6 hours: Soft Soap. A pot takes half a block and boils only while you stay near it; the cauldron takes a whole charge's 4.8 blocks and keeps going while you are away.
 
+**Hard soap.** **Stir In Salt** on the Soft Soap, 3 salt a litre, and keep it steaming an hour: the curd rises on the spent lye. **Take the Curd** into empty Wooden Brick Molds, six bars a mold, and let it set a day. **Cut Soap** with a knife: bars of Soap (Curing), and the mold back. Pour the spent lye away; it is good for nothing.
+
 ## 5. Boiling
 
 Whatever boils it, brine gives **1 Evaporated Salt per litre of Brine** in it: 1 from a spring's bucket, up to 10 from a saturated one. Hover a bucket to read its strength.

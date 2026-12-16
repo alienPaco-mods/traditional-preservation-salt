@@ -670,6 +670,9 @@ def main():
     media = Path(__file__).resolve().parent.parent / "42/media"
     pzart.write_lua_tiles(media, "TraditionalPreservationSalt", lua_tiles(), "tools/build_tileset.py")
     write_textures(media / "textures", game)
+    # The soap icons (tools/soap_icons.py).
+    import soap_icons
+    soap_icons.write_icons(media / "textures")
     east, south = VAT_TILES["E"], VAT_TILES["S"]
     pan_tiles = {}
     for face in range(len(PAN_FACES)):

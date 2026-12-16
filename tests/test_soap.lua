@@ -120,4 +120,74 @@ watched.lastHour = 100
 CauldronFluid.advanceWatched(watched, 106, 20, nil, nil)
 check("a cold cauldron of mixture left 6 h: nothing boils", watched.fluid == S.SOAP_MIXTURE and (watched[S.BOIL_KEY] or 0) == 0)
 
+-- Salting out (step D): the rules
+local salted, uses = S.salting(14.4, 100)
+check("14.4 L of Soft Soap takes 44 salt (3 a litre), all salted", near(salted, 14.4) and uses == 44)
+salted, uses = S.salting(14.4, 9)
+check("9 salt salts 3 L of it", near(salted, 3) and uses == 9)
+local filled, left, spent = S.curdInto(14.4, 2)
+check("14.4 bars of curd and 2 molds: 6 and 6, 2.4 left, 6 L of Spent Lye", #filled == 2 and filled[1] == 6
+    and near(left, 2.4) and near(spent, 6))
+filled, left = S.curdInto(14.4, 3)
+check("3 molds take it all: 6, 6, 2.4", #filled == 3 and near(filled[3], 2.4) and left == 0)
+local whole, part = S.cutBars(2.4)
+check("a mold of 2.4 bars cuts 2 bars and a part bar of 0.4", whole == 2 and near(part, 0.4))
+check("6 bars cut even", select(2, S.cutBars(6)) == 0 and S.cutBars(6) == 6)
+
+-- Salting out in the cauldron
+local Uses = require "TraditionalPreservationCore/Uses"
+ItemTag = ItemTag or {}
+ItemTag.SALT = "base:salt"
+local salt = 50
+Uses.count = function() return salt end
+Uses.take = function(_, _, owed) salt = salt - owed end
+local soap = {}
+CauldronFluid.pourInto(soap, S.SOFT_SOAP, 14400, 90, 200)
+check("Soft Soap in the cauldron reads for salting", near(S.cauldronSalting(soap), 14.4))
+salt = 9
+check("9 salt: 3 L salted, a mix that doesn't separate", near(S.saltCauldron(soap, character, 200), 3) and soap.parts ~= nil
+    and salt == 0 and near(CauldronFluid.hoursToTurn(soap) or -1, -1))
+salt = 50
+check("the rest salted with 35 more: Soft Soap (Salted) alone, 1 h steaming to the curd",
+    near(S.saltCauldron(soap, character, 200), 11.4) and soap.fluid == S.SALTED_SOAP and soap.parts == nil
+    and salt == 15 and near(CauldronFluid.hoursToTurn(soap), 1))
+soap.fluid = S.SOAP_CURD
+local moulds = {}
+local inventoryMoulds = {}
+character.getInventory = function() return {
+    getAllEvalRecurse = function() return H.list({}) end,
+    getAllTypeRecurse = function(_, fullType) return H.list(fullType == S.MOULD and inventoryMoulds or {}) end,
+} end
+local function mould()
+    local m = { modData = {} }
+    function m:getModData() return self.modData end
+    function m:getContainer() return { Remove = function(_, it)
+        for i, x in ipairs(inventoryMoulds) do if x == it then table.remove(inventoryMoulds, i) end end
+    end, AddItem = function(_, it) table.insert(moulds, it) end } end
+    function m:getWorldItem() return nil end
+    return m
+end
+function instanceItem(fullType)
+    local it = mould()
+    it.fullType = fullType
+    function it:setActualWeight(w) self.weight = w end
+    function it:setCustomWeight() end
+    return it
+end
+check("no empty mold carried: Take the Curd is refused", S.takeCurdRefusal(14.4, character) == "IGUI_TraditionalPreservationSalt_SoapNoMould")
+inventoryMoulds = { mould(), mould() }
+check("2 molds: 12 bars taken, 2.4 left as curd over 6 L of Spent Lye", near(S.takeCurdFromCauldron(soap, character, 300), 12)
+    and #moulds == 2 and moulds[1].modData[S.BARS_KEY] == 6 and near(moulds[1].weight, 0.3 + 6 * 0.3)
+    and near(CauldronFluid.partsOf(soap)[S.SOAP_CURD], 2400) and near(CauldronFluid.partsOf(soap)[S.SPENT_LYE], 6000))
+
+-- Cutting
+local filledMould = moulds[1]
+character.getInventory = function() return { containsTagRecurse = function() return true end,
+    AddItem = function(_, fullType) local b = instanceItem(fullType); table.insert(moulds, b); return b end } end
+check("a day to set: cut refused at 10 h, allowed at 24", S.cutRefusal(filledMould, character, 310) == "IGUI_TraditionalPreservationSalt_SoapSetting"
+    and S.cutRefusal(filledMould, character, 324) == nil)
+local before = #moulds
+check("Cut Soap: 6 Soap (Curing) and the mold back", near(S.cutSoap(filledMould, character, 324), 6) and #moulds == before + 7
+    and moulds[#moulds].fullType == S.MOULD)
+
 H.done()

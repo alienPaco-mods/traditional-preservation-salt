@@ -110,4 +110,56 @@ module TraditionalPreservationSalt
             diluteRatio = 0.2,
         }
     }
+
+    /* Salting out (TraditionalPreservationSaltSoap.lua): Soft Soap with salt stirred in is SaltedSoap; kept steaming an
+       hour the hard curd rises on the Spent Lye: SoapCurd (a litre a bar). Taken out into molds, what is left is
+       SpentLye, of no use. Never rename them once the mod is out. */
+    fluid SaltedSoap
+    {
+        ColorReference = Tan,
+        DisplayName = Fluid_Name_SaltedSoap,
+        Categories
+        {
+            Hazardous,
+        }
+        Properties
+        {
+            UnhappyChange = 60.0,
+        }
+    }
+
+    fluid SoapCurd
+    {
+        ColorReference = Wheat,
+        DisplayName = Fluid_Name_SoapCurd,
+        Categories
+        {
+            Hazardous,
+        }
+        Properties
+        {
+            UnhappyChange = 60.0,
+        }
+    }
+
+    fluid SpentLye
+    {
+        ColorReference = SaddleBrown,
+        DisplayName = Fluid_Name_SpentLye,
+        Categories
+        {
+            Hazardous,
+        }
+        Properties
+        {
+            ThirstChange = 20.0,
+            UnhappyChange = 60.0,
+        }
+        Poison
+        {
+            maxEffect = Mild,
+            minAmount = 0.2,
+            diluteRatio = 0.2,
+        }
+    }
 }
